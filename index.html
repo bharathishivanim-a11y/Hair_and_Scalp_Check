@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e7dccf">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hair Check">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- Where the AI backend lives. Empty = same site (e.g. Vercel). For an app-store build, put the full https:// address of your deployed site. -->
+<meta name="api-base" content="">
 <title>Hair &amp; Scalp Check</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -405,7 +412,11 @@ function triage(a){const f=a.flags||[],r=[];let lv=0;const up=(n,t)=>{lv=Math.ma
  return{lv,r}}
 
 let scImg=false,SP=null;
-let sample=null;(async()=>{try{sample=await claude.use('sample')}catch(e){}let img=false;if(sample){try{img=!!(await sample.limits()).images}catch(e){}}scImg=img;scUI();if(!img){forced=true;setMode(true);$('#aiNote').hidden=false;$('#aiNote').textContent='Photos can\'t be analysed in this view, so these questions replace them.'}})();
+const API_BASE=(document.querySelector('meta[name="api-base"]')?.content||'').replace(/\/$/,'');let mode='off';
+async function api(path,body){let r;try{r=await fetch(API_BASE+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}catch(e){throw{code:'offline'}}let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw{code:r.status===429?'rate_limited':(j&&j.error)||'error'};return j}
+const b64=blob=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(blob)});
+function hosted(){for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l)}try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+let sample=null;(async()=>{let img=false;try{if(window.claude){sample=await claude.use('sample');if(sample){mode='claude';try{img=!!(await sample.limits()).images}catch(e){}}}else if(/^https?:$/.test(location.protocol)){hosted();const r=await fetch(API_BASE+'/api/health',{cache:'no-store'});if(r.ok){mode='api';img=true;sample={limits:async()=>({images:true})}}}}catch(e){}scImg=img;scUI();if(!img){forced=true;setMode(true);$('#aiNote').hidden=false;$('#aiNote').textContent='Photos can\'t be analysed in this view, so these questions replace them.'}})();
 
 const D=[
  [/\b(aqua|water|eau)\b/,'The base that everything else is mixed into.','neutral','Just water; nothing to worry about.'],
@@ -454,7 +465,7 @@ function prof(){const a=A||{},c=a.concerns||[];return{dry:['Curly','Coily / kink
 function scUI(){const p=prof();$('#scFor').textContent=p.has?'Colours are matched to your hair check answers.':'Tip: do the hair check first and the colours will be matched to your own hair. Until then they follow general guidance.';$('#scDrop').hidden=!scImg;$('#scOr').hidden=!scImg}
 function scDraw(){const d=$('#scDrop');d.classList.toggle('has',!!SP);d.innerHTML=(SP?`<img src="${SP.url}" alt="Photo of the ingredient list"><button type="button" class="x" id="scX" aria-label="Remove photo">×</button>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Photo of the ingredient list</b><span class="small">Tap to take or upload. Get close so the small print is sharp.</span>`)+`<input type="file" accept="image/*" capture="environment" id="scFile">`}
 scDraw();
-$('#scDrop').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{SP=await shrink(f,2000)}catch(x){SP=null}scDraw()});
+$('#scDrop').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{SP=await shrink(f,1800)}catch(x){SP=null}scDraw()});
 $('#scDrop').addEventListener('click',e=>{if(e.target.closest('#scX')){e.preventDefault();SP=null;scDraw()}});
 function openScan(){$('#home').hidden=true;$('#app').hidden=false;scUI();scReset(false);show('sc')}
 function scReset(clear){$('#scIn').hidden=false;$('#scOut').hidden=true;if(clear){SP=null;scDraw();$('#scTxt').value=''}}
@@ -468,7 +479,7 @@ For every ingredient, in label order, give: "name" (as printed, tidy capitalisat
 rating is "good" when it helps this person's hair or scalp or is a well-proven beneficial ingredient; "bad" when it is likely to irritate, dry out, cause build-up or work against their concerns, or is a known strong allergen; "neutral" for water, fillers, pH adjusters, thickeners, solvents and preservatives at safe levels that can be ignored. Be fair and not alarmist: most preservatives are neutral. Rate fragrance and fragrance allergens "bad" only if they are sensitive, otherwise "neutral".
 Return ONLY JSON: {"readable":true,"product":"what kind of product this looks like","verdict":"1-2 sentences: overall, is this a good match for them and why","note":"anything unreadable or a caveat, else empty","ingredients":[{"name":"","does":"","rating":"good|bad|neutral","why":""}]}`}
 function scLocal(txt,pt){const p=prof();const toks=txt.replace(/^\s*(ingredients?|inci)\s*[:\-]/i,'').split(/,(?!\d)|;|\n|•|·/).map(t=>t.replace(/\.$/,'').trim()).filter(t=>t&&t.length<90);
- const ing=toks.map(name=>{const l=name.toLowerCase();const d=D.find(x=>x[0].test(l));if(!d)return{name,does:'Not in the offline list.',rating:'neutral',why:'Open the checker inside Claude for a full explanation.'};let r=d[2],why=d[3];const c=d[4]||{};for(const k of ['sens','flake','dry','oily'])if(c[k]&&p[k]){r='bad';why=c[k];break}return{name,does:d[1],rating:r,why}});
+ const ing=toks.map(name=>{const l=name.toLowerCase();const d=D.find(x=>x[0].test(l));if(!d)return{name,does:'Not in the offline list.',rating:'neutral',why:'The online checker can explain this one.'};let r=d[2],why=d[3];const c=d[4]||{};for(const k of ['sens','flake','dry','oily'])if(c[k]&&p[k]){r='bad';why=c[k];break}return{name,does:d[1],rating:r,why}});
  const nb=ing.filter(x=>x.rating==='bad').length,ng=ing.filter(x=>x.rating==='good').length;
  return{readable:true,product:pt||'Hair product',verdict:nb?`${nb} ingredient${nb>1?'s':''} here may not suit ${p.has?'your hair':'everyone'}; look at the red ones below.`:ng?'Nothing here looks like a problem, and it has some helpful ingredients.':'Nothing here looks like a problem.',note:'Checked with the offline ingredient list, so some ingredients have no details.',ingredients:ing}}
 $('#scGo').onclick=async()=>{const txt=$('#scTxt').value.trim(),err=$('#scErr'),photo=!!(SP&&scImg&&sample);
@@ -476,7 +487,7 @@ $('#scGo').onclick=async()=>{const txt=$('#scTxt').value.trim(),err=$('#scErr'),
  err.hidden=true;const pt=document.querySelector('input[name="ptype"]:checked')?.value||'',o=$('#scOut');
  $('#scIn').hidden=true;o.hidden=false;o.innerHTML=`<div class="load"><div class="dot"></div><h2 style="font-size:28px">Reading the label…</h2><p class="small">This usually takes under a minute.</p></div>`;window.scrollTo({top:0,behavior:'smooth'});
  let r=null,ai=false,why='';
- if(sample){try{const out=await sample.json(scPrompt(photo,txt,pt),{images:photo?[SP.blob]:undefined,modelTier:'complex'});if(out&&(Array.isArray(out.ingredients)||out.readable===false)){r=out;ai=true}}catch(e){why=e&&e.code==='rate_limited'?'The checker is busy right now.':e&&e.code==='not_granted'?'AI analysis was not allowed.':'The AI check did not finish.'}}
+ if(sample){try{const out=mode==='api'?await api('/api/ingredients',{photo:photo?await b64(SP.blob):undefined,text:txt,productType:pt,answers:prof().has?A:{}}):await sample.json(scPrompt(photo,txt,pt),{images:photo?[SP.blob]:undefined,modelTier:'complex'});if(out&&(Array.isArray(out.ingredients)||out.readable===false)){r=out;ai=true}}catch(e){why=e&&e.code==='rate_limited'?'The checker is busy right now.':e&&e.code==='not_granted'?'AI analysis was not allowed.':'The AI check did not finish.'}}
  if(!r&&txt){r=scLocal(txt,pt)}
  if(!r){o.innerHTML=`<div class="verdict"><h3>We couldn't check this one</h3><p>${esc(why)} Try again in a moment, or paste the ingredient list as text instead.</p></div><div class="nav"><button class="btn" type="button" id="scAgain">Try again</button></div>`;$('#scAgain').onclick=()=>scReset(false);return}
  const ing=(r.ingredients||[]).map(x=>({...x,rating:RT[x.rating]?x.rating:'neutral'}));
@@ -507,7 +518,7 @@ $('#go').onclick=async()=>{const pics=noPhoto?[]:P.filter(Boolean),e=$('#perr');
  $('#rs').innerHTML=`<div class="load"><div class="dot"></div><h2 style="font-size:22px">Looking at your answers${pics.length?' and photos':''}…</h2><p class="small">This usually takes under a minute.</p></div>`;
  let res=null,ai=false,why='';
  if(sample){try{const lim=await sample.limits().catch(()=>({}));const imgs=lim&&lim.images?pics.map(p=>p.blob):[];if(pics.length&&!imgs.length){forced=true;setMode(true);show('ph');$('#aiNote').hidden=false;$('#aiNote').textContent='Photos can\'t be analysed in this view, so please answer these instead.';return}if(pics.length&&!imgs.length)why='Photos could not be sent here, so this plan uses your answers only.';
-   const out=await sample.json(prompt(A,imgs.length),{images:imgs.length?imgs:undefined,modelTier:'complex'});if(out&&out.routine){res=out;ai=true}}catch(e){why=e&&e.code==='rate_limited'?'The analysis is busy right now; this plan uses your answers only. Try again in a few minutes.':e&&e.code==='not_granted'?'AI analysis was not allowed, so this plan uses your answers only.':'The AI analysis did not finish, so this plan uses your answers only.'}}
+   const out=mode==='api'?await api('/api/plan',{answers:A,slots:imgs.length?SLOTS.filter((_,i)=>P[i]):[],photos:await Promise.all(imgs.map(b64))}):await sample.json(prompt(A,imgs.length),{images:imgs.length?imgs:undefined,modelTier:'complex'});if(out&&out.routine){res=out;ai=true}}catch(e){why=e&&e.code==='rate_limited'?'The analysis is busy right now; this plan uses your answers only. Try again in a few minutes.':e&&e.code==='not_granted'?'AI analysis was not allowed, so this plan uses your answers only.':'The AI analysis did not finish, so this plan uses your answers only.'}}
  if(!res)res=fallback(A);
  const ail=Math.max(0,LV.indexOf(res.doctor?.level));const lv=Math.max(t.lv,ail);
  render(res,lv,t.r,ai,why,pics)};

@@ -1,0 +1,11 @@
+{
+  "name": "hair-scalp-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hair & Scalp Check: hair and scalp care plans and an ingredient checker, with a small serverless AI backend.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}
