@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hair &amp; Scalp Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: wholesome and welcoming, like a friend who happens to know hair; unhurried, no hard sell
+   IDEA: a quiet, sunlit hair studio: sand walls, blush linen, a coastal-blue window, navy ink
+   PICTURE: a soft arch window with flowing hair, a dropper and a sprig, in the user's palette
+   COLOUR and TYPE: sand beige #E7DCCF, warm tan #C8A482, coastal blue #C9DCE6, deep navy #1F2A36, blush pink #D7B7C2; Cormorant Garamond + Jost
+   LAYOUT: welcome hero, how it works, what you'll take home, a gentle promise, care notes, FAQ, invitation; then the app */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#18212b);--card:light-dark(#fff,#212c38);--ink:light-dark(#1f2a36,#efe7dd);--mut:light-dark(#5f6874,#b3b9c1);--line:light-dark(#e7dccf,#33404e);--sand:light-dark(#efe7dd,#26303b);--pink:light-dark(#f4e9ed,#3a2d35);--pink2:light-dark(#d7b7c2,#7d5b68);--rose:light-dark(#1f2a36,#e7dccf);--onRose:light-dark(#fbf8f4,#1f2a36);--green:light-dark(#e6eff4,#22313d);--green2:light-dark(#c9dce6,#3f5868);--leaf:light-dark(#8c6a49,#c8a482);--tan:#c8a482;--warn:light-dark(#8c5a14,#f0b061);--warnSoft:light-dark(#f6ecdc,#3a2f1f);--bad:light-dark(#a3404f,#f29aa8);--badSoft:light-dark(#f6e3e6,#3e2128)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h3{font-family:Jost,system-ui,sans-serif;font-weight:500;line-height:1.25;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 28px;border-radius:999px;border:0;background:var(--rose);color:var(--onRose);font-weight:500;letter-spacing:.01em;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -14px #1f2a36}.btn.big{min-height:56px;padding:12px 34px;font-size:17px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,.chip input:focus-visible+span,label.drop:focus-within,textarea:focus-visible,summary:focus-visible,.logo:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.small{font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav0{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;padding:0;min-height:44px}
+.logo svg{width:34px;height:34px}
+.nav0 .links{display:flex;gap:24px;align-items:center}
+.nav0 .links a{color:var(--ink);text-decoration:none}
+.hero{background:linear-gradient(180deg,light-dark(#e7dccf,#1f2a36) 0%,var(--bg) 100%)}
+.hero .wrap.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:clamp(20px,4vw,48px);padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(42px,6.4vw,70px)}
+.hero h1 em{font-style:italic;color:var(--leaf)}
+.hero p{font-size:clamp(17px,1.6vw,19px);max-width:46ch;margin:20px 0 28px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.pills span{font-size:14px;padding:6px 14px;border-radius:999px;background:light-dark(#ffffffaa,#ffffff10);border:1px solid var(--line)}
+.art svg{width:100%;height:auto;display:block;max-height:460px}
+@media(max-width:760px){.hero .wrap.split{grid-template-columns:1fr}.art{max-width:400px;width:100%;margin:0 auto}.nav0 .links a{display:none}}
+</style>
+<div id="home">
+<header class="hero">
+  <div class="wrap nav0"><a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d7b7c2"/><path d="M14 31c4-6-3-11 2-19M20 31c3-6-3-11 3-20M26 31c3-6-2-10 2-17" stroke="#1f2a36" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M27 10c4 0 6 3 6 6-4 0-6-2-6-6z" fill="#c8a482"/></svg>Hair &amp; Scalp Check</a><nav class="links"><a href="#how">How it works</a><a href="#get">What you'll receive</a><a href="#faq">Questions</a><button class="btn" type="button" data-start>Begin</button></nav></div>
+  <div class="wrap split">
+    <div>
+      <h1>Every head of hair deserves <em>a little kindness.</em></h1>
+      <p>Wherever your hair journey has brought you, you're welcome here. Tell us a little about your hair and scalp, share a photo if you'd like, and we'll gently put together a care routine made just for you, with honest guidance on what to use, what to skip, and when it's worth seeing a doctor.</p>
+      <button class="btn big" type="button" data-start>Begin my hair check</button>
+      <div class="pills"><span>Takes about five minutes</span><span>Photos are optional</span><span>No sign-up needed</span></div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 420 440" role="img" aria-label="An arched window with flowing hair, a dropper bottle and a sprig">
+        <defs>
+          <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9dce6"/><stop offset=".62" stop-color="#e9dde2"/><stop offset="1" stop-color="#d7b7c2"/></linearGradient>
+          <linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4656"/><stop offset="1" stop-color="#1f2a36"/></linearGradient>
+          <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#f6efe7" stop-opacity=".8"/></linearGradient>
+          <clipPath id="cl"><path d="M40 440V190A170 170 0 0 1 380 190V440Z"/></clipPath>
+          <path id="s" d="M0 0C34 50-24 110 22 170S8 280 44 340" fill="none" stroke-linecap="round"/>
+          <path id="lf" d="M0 0C14-14 34-14 44 0 34 14 14 14 0 0Z"/>
+        </defs>
+        <path d="M24 440V186A186 186 0 0 1 396 186V440Z" fill="#e7dccf"/>
+        <path d="M40 440V190A170 170 0 0 1 380 190V440Z" fill="url(#win)"/>
+        <g clip-path="url(#cl)">
+          <circle cx="292" cy="120" r="54" fill="#fbf8f4" opacity=".7"/>
+          <g stroke="url(#hr)"><use href="#s" x="96" y="70" stroke-width="28"/><use href="#s" x="134" y="58" stroke-width="23"/><use href="#s" x="168" y="74" stroke-width="18"/><use href="#s" x="196" y="88" stroke-width="13"/></g>
+          <g stroke="#c8a482" opacity=".75"><use href="#s" x="105" y="70" stroke-width="3"/><use href="#s" x="141" y="58" stroke-width="3"/><use href="#s" x="174" y="74" stroke-width="2.5"/></g>
+        </g>
+        <path d="M54 410C82 380 80 344 70 314" stroke="#8c6a49" stroke-width="3" fill="none"/>
+        <g fill="#c8a482"><use href="#lf" transform="translate(58 380) rotate(-40)"/><use href="#lf" transform="translate(72 346) rotate(-75) scale(.8)"/></g>
+        <g fill="#8c6a49"><use href="#lf" transform="translate(70 400) rotate(-10) scale(.9)"/></g>
+        <ellipse cx="312" cy="430" rx="54" ry="7" fill="#1f2a36" opacity=".16"/>
+        <rect x="304" y="230" width="14" height="46" rx="6" fill="#c8a482"/>
+        <rect x="294" y="208" width="34" height="30" rx="15" fill="#1f2a36"/>
+        <rect x="278" y="274" width="66" height="152" rx="20" fill="url(#gl)" stroke="#fff" stroke-width="2"/>
+        <rect x="285" y="336" width="52" height="84" rx="14" fill="#c8a482" opacity=".85"/>
+        <rect x="287" y="286" width="8" height="38" rx="4" fill="#fff"/>
+        <path d="M311 166s-9 12-9 18a9 9 0 0 0 18 0c0-6-9-18-9-18z" fill="#fff"/>
+        <path d="M246 132l4 10 10 4-10 4-4 10-4-10-10-4 10-4z M360 300l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.band{padding:clamp(48px,6vw,92px) 0}
+.band h2{font-size:clamp(34px,4.4vw,48px);margin-bottom:10px}
+.band .sub{color:var(--mut);max-width:56ch;margin:0 0 32px;font-size:17px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps3>div{border-radius:28px;padding:28px;background:var(--pink)}
+.steps3>div:nth-child(2){background:var(--green)}
+.steps3>div:nth-child(3){background:var(--sand)}
+.steps3 svg{width:52px;height:52px;padding:12px;border-radius:16px;background:var(--card);color:var(--ink);margin-bottom:18px}
+.steps3 h3{font-size:20px;margin-bottom:6px}.steps3 p{margin:0}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.feat>div{border:1.5px solid var(--line);border-radius:24px;padding:24px;background:var(--card)}
+.feat b{display:block;font-weight:500;font-size:19px;margin-bottom:6px}
+.feat>div::before{content:"";display:block;width:36px;height:5px;border-radius:9px;background:var(--pink2);margin-bottom:18px}
+.feat>div:nth-child(2)::before{background:var(--green2)}.feat>div:nth-child(3)::before{background:var(--tan)}.feat>div:nth-child(4)::before{background:var(--ink)}
+@media(max-width:860px){.feat{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.steps3,.feat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2><p class="sub">Three unhurried steps. Take your time; there are no wrong answers.</p>
+  <div class="steps3">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6.5C4 5 5 4 6.5 4h11C19 4 20 5 20 6.5v7c0 1.5-1 2.5-2.5 2.5H11l-4.5 4v-4C5 16 4 15 4 13.5z"/></svg><h3>Tell us about you</h3><p>A few gentle questions about how your hair and scalp feel, your habits, and anything that's changed lately.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg><h3>Share a photo, if you like</h3><p>A photo helps us see what words can't. If you'd rather not, that's completely fine; a few more questions work too.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h3>Receive your care plan</h3><p>A routine shaped around you, written in plain, friendly words you can come back to any time.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="get" style="padding-top:0"><div class="wrap">
+  <h2>What you'll receive</h2><p class="sub">Everything you need to care for your hair with confidence, all in one place.</p>
+  <div class="feat">
+    <div><b>A daily routine</b>Simple steps for your mornings, evenings, wash days and the week, in the order to do them.</div>
+    <div><b>The right products</b>The kinds of products that suit you, and exactly how and how often to use them.</div>
+    <div><b>Labels made clear</b>Which ingredients to look for and which to avoid, always with the reason why.</div>
+    <div><b>Peace of mind</b>An honest answer on whether home care is enough or a doctor should take a look.</div>
+  </div>
+</div></section>
+
+<style>
+.promise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center;background:var(--green);border-radius:36px;padding:clamp(28px,5vw,64px)}
+.promise h2{font-size:clamp(34px,4.6vw,52px)}
+.promise p{margin:0 0 14px;font-size:18px}.promise p:last-child{margin:0}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.trust div{padding:24px;border-radius:24px;background:var(--pink)}
+.trust div:nth-child(2){background:var(--sand)}.trust div:nth-child(3){background:var(--green)}
+.trust b{display:block;font-weight:500;font-size:19px;margin-bottom:6px}
+details{border-bottom:1.5px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:500;font-size:18px;min-height:56px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;padding-left:12px;font-size:24px;color:var(--leaf)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;max-width:70ch}
+.cta{text-align:center;background:linear-gradient(135deg,var(--pink),var(--sand) 55%,var(--green));border-radius:36px;padding:clamp(40px,6vw,72px) 20px}
+.cta h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:10px}
+footer{padding:28px 0 40px;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.promise,.trust{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="promise">
+    <h2>Your hair, at your own pace.</h2>
+    <div><p>Hair has good weeks and hard ones, and none of it says anything about you. You don't need a perfect routine or a shelf full of products to start.</p><p>We'll meet you where you are, keep things simple, and help you build small habits that feel good and actually last.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="margin-bottom:24px">Looked after, every step of the way</h2>
+  <div class="trust">
+    <div><b>Your health comes first</b>If anything you share suggests a doctor should take a look, we'll tell you clearly and kindly.</div>
+    <div><b>Your privacy is respected</b>Photos are used only to prepare your plan and are never saved by this page.</div>
+    <div><b>Honest, not pushy</b>We guide you by ingredients and product types, never by brands or paid placements.</div>
+  </div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap" style="max-width:820px">
+  <h2 style="margin-bottom:16px">Questions you might have</h2>
+  <details><summary>Is this a medical diagnosis?</summary><p>No. It's friendly, general hair-care guidance. When something needs a professional's eye, we'll say so and suggest seeing a dermatologist.</p></details>
+  <details><summary>Do I have to share photos?</summary><p>Not at all. Choose “I'd rather not share photos” and answer a few extra questions instead. Your plan will still be made for you.</p></details>
+  <details><summary>Will you suggest brands?</summary><p>No. You'll learn what kind of product to use and what to look for on the label, so you can choose freely.</p></details>
+  <details><summary>How soon will I notice a difference?</summary><p>Comfort often improves within a few weeks, while growth and shedding take around three months. Be patient with yourself; steady care is what counts.</p></details>
+</div></section>
+
+<section class="wrap"><div class="cta"><h2>Whenever you're ready, we're here.</h2><p class="sub" style="margin:0 auto 26px">It only takes about five minutes, and you can take it at your own pace.</p><button class="btn big" type="button" data-start>Begin my hair check</button></div></section>
+<footer class="wrap">Hair &amp; Scalp Check offers general guidance, not a medical diagnosis. Please patch-test new products before using them.</footer>
+</div>
+
+<div id="app" hidden>
+<style>
+.top{background:linear-gradient(180deg,light-dark(#e7dccf,#1f2a36),var(--bg))}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 18px}
+.rail{display:flex;gap:6px;flex-wrap:wrap}
+.rail span{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--card);color:var(--mut)}
+.rail span.on{background:var(--rose);color:var(--onRose)}
+.app{max-width:820px}
+@media(max-width:600px){.rail span{font-size:13px;padding:6px 10px}.top .row{padding-bottom:12px}}
+main{padding:clamp(20px,3vw,36px) 0 40px}
+.step{display:none}.step.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 12px}
+.sh:first-child{margin-top:0}
+.sh h2{font-size:30px}.sh span{font-size:14px;color:var(--mut)}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px 20px 22px;margin:0 0 12px}
+.q legend{padding:0;float:left;width:100%}
+.q legend+*{clear:both}
+.q h3{font-size:19px;margin-bottom:4px}
+.q .small{margin:0 0 4px}
+.q.req h3::after{content:" *";color:var(--rose)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--green);border:1.5px solid transparent;cursor:pointer;font-weight:500;transition:background .15s}
+.chip input:checked+span{background:var(--pink2);border-color:var(--rose);font-weight:600}
+.flag .chip span{background:var(--pink)}
+.flag .chip input:checked+span{background:var(--badSoft);border-color:var(--bad)}
+textarea{width:100%;min-height:90px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;margin-top:10px}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:22px}
+.bar{position:sticky;bottom:0;z-index:5;margin:22px calc(-1*max(4vw,16px)) 0;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.prog{flex:1 1 180px}
+.prog b{font-size:14px;font-weight:600}
+.prog i{display:block;height:6px;border-radius:9px;background:var(--green);margin-top:6px;overflow:hidden}
+.prog i em{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--rose));border-radius:9px;transition:width .3s}
+.err{color:var(--bad);font-weight:600;margin:10px 0 0;width:100%}
+</style>
+<header class="top"><div class="wrap app row"><button class="logo" type="button" id="home1" aria-label="Back to home page"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d7b7c2"/><path d="M14 31c4-6-3-11 2-19M20 31c3-6-3-11 3-20M26 31c3-6-2-10 2-17" stroke="#1f2a36" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M27 10c4 0 6 3 6 6-4 0-6-2-6-6z" fill="#c8a482"/></svg>Hair &amp; Scalp Check</button><nav class="rail" aria-label="Progress"><span id="r1" class="on">1 · Questions</span><span id="r2">2 · Photos</span><span id="r3">3 · Your plan</span></nav></div></header>
+<main class="wrap app">
+<form id="qs" class="step on" novalidate>
+  <div id="qbox"></div>
+  <div class="nav bar"><div class="prog"><b id="pg">0 of 0 answered</b><i><em id="pgb"></em></i></div><button class="btn" type="submit">Next: photos</button><p id="qerr" class="err" hidden></p></div>
+</form>
+
+<style>
+.lead{margin:0 0 18px;font-size:16px;color:var(--mut);max-width:62ch}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:3/4;border:2px dashed var(--pink2);border-radius:26px;background:var(--pink);cursor:pointer;text-align:center;padding:14px;position:relative;overflow:hidden;transition:transform .15s}
+label.drop:nth-child(2){background:var(--green);border-color:var(--green2)}
+label.drop:hover{transform:translateY(-2px)}
+label.drop svg{color:var(--rose);width:46px;height:46px;padding:11px;border-radius:50%;background:var(--card)}
+label.drop input{position:absolute;opacity:0;width:1px;height:1px}
+label.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+label.drop b{font-weight:500;font-size:16px}
+label.drop.has{border:0;box-shadow:0 12px 30px -16px var(--rose)}
+.x{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:#1f2a36cc;color:#fff;cursor:pointer;font-size:18px}
+.tips{background:var(--green);border-radius:20px;padding:16px 20px;margin:18px 0}
+.tips b{font-weight:600}
+.tips ul{margin:6px 0 0;padding-left:20px}
+.alt{display:block;margin:6px 0 0;background:none;border:0;color:var(--rose);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0}
+@media(max-width:600px){.shots{grid-template-columns:1fr 1fr}}
+</style>
+<section id="ph" class="step">
+  <div class="sh"><h2 id="phT" style="font-size:30px">Add photos</h2></div>
+  <div id="withPh">
+  <p class="lead">Your hair type, thickness and length are read from these, so you won't be asked. On a phone, tapping a box opens the camera. Up to three photos; include lengths and ends if you can.</p>
+  <div class="shots" id="shots"></div>
+  <div class="tips"><b>For the best result</b><ul><li>Daylight near a window, no flash glare.</li><li>Part your hair and hold the camera about a hand's width from the scalp.</li><li>Take them a day after washing so oil and flakes show as they really are.</li></ul></div>
+  </div>
+  <div id="noPh" hidden><p class="lead">No problem. Answer these instead so your plan fits your hair.</p><div id="altbox"></div></div>
+  <p id="aiNote" class="small" hidden></p>
+  <button class="alt" type="button" id="tog">I'd rather not share photos</button>
+  <div class="nav bar"><button class="btn ghost" type="button" id="back1">Back</button><button class="btn" type="button" id="go">Create my plan</button><p id="perr" class="err" hidden></p></div>
+</section>
+
+<style>
+.load{text-align:center;padding:70px 0}
+.load .dot{width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:conic-gradient(var(--rose) 0 30%,var(--green2) 30%);-webkit-mask:radial-gradient(circle,transparent 55%,#000 56%);mask:radial-gradient(circle,transparent 55%,#000 56%);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.doc{border-radius:24px;padding:24px;margin-bottom:26px;border-left:6px solid}
+.doc h2{font-size:clamp(24px,3.6vw,32px);margin:8px 0}
+.doc ul{margin:8px 0 0;padding-left:20px}
+.lv-none{background:var(--green);border-color:var(--green2)}.lv-consider{background:var(--warnSoft);border-color:var(--warn)}.lv-soon,.lv-urgent{background:var(--badSoft);border-color:var(--bad)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--card)}
+.ttl{font-size:clamp(30px,4.6vw,42px)!important;margin-bottom:8px}
+.sec{margin:38px 0 0}.sec>h2{font-size:32px;margin-bottom:14px}
+.prof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.prof div{background:var(--pink);border-radius:18px;padding:14px 16px;font-weight:600}
+.prof div:nth-child(2){background:var(--green)}
+.prof b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tl>li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:18px 20px;background:var(--card);border:1.5px solid var(--line);border-radius:22px}
+.tl>li>h3{font-size:18px;color:var(--leaf)}
+.tl ol{margin:0;padding-left:20px}.tl ol li{margin-bottom:8px}.tl ol li:last-child{margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px}
+.card h3{font-size:19px;margin-bottom:6px}.card p{margin:6px 0}
+.card .small{display:inline-block;background:var(--pink);color:var(--ink);padding:4px 12px;border-radius:999px;font-size:13px;margin-top:8px}
+.ing{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ing>div{border-radius:22px;padding:20px}
+.ing .yes{background:var(--green)}.ing .no{background:var(--pink)}
+.ing h3{font-size:20px;margin-bottom:4px}
+.ing dl{margin:0}.ing dt{font-weight:700;margin-top:12px}.ing dd{margin:2px 0 0}
+.obs{margin:0;padding-left:20px}
+.disc{margin-top:34px;padding:16px 20px;border-radius:18px;background:var(--green);font-size:14px}
+@media(max-width:600px){.prof,.cards,.ing{grid-template-columns:1fr}.tl>li{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="rs" class="step" aria-live="polite"></section>
+</main>
+</div>
+
+<script>
+{
+const Q=[
+ {id:'type',photo:1,t:'Hair type',h:'How it dries naturally, with no styling.',o:['Straight','Wavy','Curly','Coily / kinky'],one:1},
+ {id:'thick',photo:1,t:'Strand thickness',o:['Fine','Medium','Thick / coarse'],one:1},
+ {id:'len',photo:1,t:'Length',o:['Very short','Short','Shoulder','Long'],one:1},
+ {id:'scalp',t:'How your scalp feels a day after washing',o:['Oily','Normal','Dry / tight','Oily but flaky','Not sure'],one:1},
+ {id:'concerns',t:'What bothers you',h:'Pick all that apply.',o:['Hair fall / shedding','Thinning (wider parting or receding)','Dandruff / flakes','Itchy scalp','Oily roots','Dry, frizzy or rough lengths','Split ends / breakage','Greying early','Scalp acne / bumps','Slow growth']},
+ {id:'dur',t:'How long has the main problem been going on?',o:['Under 1 month','1–3 months','3–6 months','Over 6 months','Comes and goes'],one:1},
+ {id:'flags',t:'Do any of these apply?',h:'These help decide whether a doctor should look at it.',flag:1,o:['Round bald patches','Hair coming out in clumps','Pain, burning or tenderness','Pus, open sores or bleeding','Thick scaly patches or red rash beyond the hairline','Shiny smooth skin where hair was lost','Eyebrows or body hair falling too','Tiredness, weight change or feeling cold','Irregular periods, new acne or facial hair','None of these']},
+ {id:'events',t:'In the last 6 months, have you had…',o:['Childbirth','Fever, COVID or other illness','Surgery','Major stress','Crash diet or big weight loss','New medicine or stopped the pill','None of these']},
+ {id:'wash',t:'How often do you wash?',o:['Daily','Every 2–3 days','Twice a week','Once a week or less'],one:1},
+ {id:'treat',t:'Heat and chemical treatments',o:['Blow-dry / straightener / curler often','Colour or bleach','Keratin / smoothing / rebonding','Perm','Tight braids, buns or extensions','None']},
+ {id:'habit',t:'Habits and environment',o:['Oil my scalp regularly','Hard water at home','Humid climate','Swim in chlorinated pools','Wear helmet or cap daily','Vegetarian / vegan diet']},
+ {id:'sens',t:'Sensitivities',o:['Fragrance makes me itch','Reaction to hair dye before','Sensitive skin / eczema','None known']},
+ {id:'age',t:'Age range',o:['Under 18','18–29','30–44','45–59','60+'],one:1},
+ {id:'sex',t:'Sex',h:'Some hair loss patterns and treatments differ.',o:['Female','Male','Prefer not to say'],one:1},
+ {id:'note',t:'Anything else?',h:'Products you use now, a diagnosis you already have, medicines.',text:1}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let A={};try{A=JSON.parse(localStorage.getItem('hsc-a')||'{}')}catch(e){}
+const REQ=['scalp','dur','type'];
+const qh=q=>`<fieldset class="q${REQ.includes(q.id)?' req':''}" style="margin-inline:0"><legend style="padding:0"><h3>${q.t}</h3></legend>${q.h?`<p class="small">${q.h}</p>`:''}${q.text?`<textarea id="q-note" rows="3" maxlength="600">${esc(A.note||'')}</textarea>`:`<div class="chips${q.flag?' flag':''}">${q.o.map((o,i)=>`<label class="chip"><input type="${q.one?'radio':'checkbox'}" name="${q.id}" value="${esc(o)}" ${[].concat(A[q.id]||[]).includes(o)?'checked':''}><span>${o}</span></label>`).join('')}</div>`}</fieldset>`;
+const G={scalp:['Your scalp','What you notice day to day'],flags:['Health check','Helps decide if a doctor should look'],wash:['Your routine','Habits, styling and sensitivities'],age:['About you','So advice fits your age']};
+$('#qbox').innerHTML=Q.filter(q=>!q.photo).map(q=>(G[q.id]?`<div class="sh"><h2>${G[q.id][0]}</h2><span>${G[q.id][1]}</span></div>`:'')+qh(q)).join('');
+const PQ=Q.filter(q=>!q.photo&&!q.text);
+function prog(){const n=PQ.filter(q=>document.querySelector(`input[name="${q.id}"]:checked`)).length;$('#pg').textContent=`${n} of ${PQ.length} answered`;$('#pgb').style.width=(100*n/PQ.length)+'%'}
+prog();$('#qbox').addEventListener('change',prog);$('#altbox').innerHTML=Q.filter(q=>q.photo).map(qh).join('');
+let noPhoto=false,forced=false;
+function setMode(n){noPhoto=n;$('#withPh').hidden=n;$('#noPh').hidden=!n;$('#tog').hidden=forced;$('#tog').textContent=n?'Add photos instead':"I'd rather not share photos";$('#phT').textContent=n?'A few more questions':'Add photos';$('#r2').textContent=n?'2 · More questions':'2 · Photos';$('#perr').hidden=true}
+$('#tog').onclick=()=>setMode(!noPhoto);
+$('#qbox').addEventListener('change',e=>{const n=e.target.name;if(!n)return;if(e.target.checked&&/^None/.test(e.target.value))document.querySelectorAll(`input[name="${n}"]`).forEach(x=>{if(x!==e.target)x.checked=false});else if(e.target.checked)document.querySelectorAll(`input[name="${n}"]`).forEach(x=>{if(/^None/.test(x.value))x.checked=false})});
+function read(){const r={};for(const q of Q){if(q.photo&&!noPhoto)continue;if(q.text){r.note=$('#q-note').value.trim();continue}const v=[...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(x=>x.value);r[q.id]=q.one?(v[0]||''):v}return r}
+function show(id){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.id===id));['qs','ph','rs'].forEach((s,i)=>$('#r'+(i+1)).classList.toggle('on',s===id));window.scrollTo({top:0,behavior:'smooth'})}
+$('#qs').addEventListener('submit',e=>{e.preventDefault();A=read();const miss=['scalp','dur'].filter(k=>!A[k]);if(miss.length){$('#qerr').hidden=false;$('#qerr').textContent='Please answer: '+miss.map(k=>Q.find(q=>q.id===k).t).join(', ');return}$('#qerr').hidden=true;try{localStorage.setItem('hsc-a',JSON.stringify(A))}catch(e){}show('ph')});
+$('#back1').onclick=()=>show('qs');
+document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{$('#home').hidden=true;$('#app').hidden=false;show(document.querySelector('.step.on')?.id||'qs');window.scrollTo(0,0)});
+$('#home1').onclick=()=>{$('#app').hidden=true;$('#home').hidden=false;window.scrollTo(0,0)};
+
+const SLOTS=['Scalp at the crown','Hairline / parting','Lengths and ends'];const P=[null,null,null];
+function drawShots(){$('#shots').innerHTML=SLOTS.map((s,i)=>`<label class="drop${P[i]?' has':''}" id="d${i}">${P[i]?`<img src="${P[i].url}" alt="${s} photo"><button type="button" class="x" data-x="${i}" aria-label="Remove photo">×</button>`:`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>${s}</b><span class="small">Tap to take or upload</span>`}<input type="file" accept="image/*" capture="environment" data-i="${i}"></label>`).join('')}
+drawShots();
+$('#shots').addEventListener('change',async e=>{const i=+e.target.dataset.i,f=e.target.files[0];if(!f)return;try{P[i]=await shrink(f)}catch(err){P[i]=null}drawShots()});
+$('#shots').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){e.preventDefault();P[+x.dataset.x]=null;drawShots()}});
+function shrink(f){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?ok({blob:b,url:URL.createObjectURL(b)}):no(),'image/jpeg',.85)};img.onerror=no;img.src=URL.createObjectURL(f)})}
+
+const LV=['none','consider','soon','urgent'];
+function triage(a){const f=a.flags||[],r=[];let lv=0;const up=(n,t)=>{lv=Math.max(lv,n);r.push(t)};
+ if(f.includes('Pus, open sores or bleeding'))up(3,'Pus, sores or bleeding can mean infection that needs treatment.');
+ if(f.includes('Pain, burning or tenderness'))up(2,'A painful or burning scalp is not typical of everyday dandruff or shedding.');
+ if(f.includes('Shiny smooth skin where hair was lost'))up(2,'Smooth, shiny bald skin can be a scarring type of hair loss, where early treatment protects the follicles.');
+ if(f.includes('Round bald patches'))up(2,'Round patches are often alopecia areata or a fungal infection, both treated with prescription medicine.');
+ if(f.includes('Eyebrows or body hair falling too'))up(2,'Loss beyond the scalp points to a whole-body cause.');
+ if(f.includes('Hair coming out in clumps'))up(2,'Shedding in clumps needs a doctor to look for a trigger such as thyroid, iron or recent illness.');
+ if(f.includes('Thick scaly patches or red rash beyond the hairline'))up(2,'Thick plaques or a rash beyond the hairline may be psoriasis or dermatitis that needs prescription care.');
+ if(f.includes('Tiredness, weight change or feeling cold'))up(2,'These with hair loss can come from thyroid problems or low iron; a blood test answers this.');
+ if(f.includes('Irregular periods, new acne or facial hair'))up(2,'These together can be hormonal (for example PCOS) and are worth a doctor visit.');
+ const c=a.concerns||[];
+ if(c.includes('Thinning (wider parting or receding)')&&(a.dur==='Over 6 months'||a.dur==='3–6 months'))up(1,'Gradual thinning responds best when treatment starts early; a dermatologist can confirm the pattern.');
+ if(a.age==='Under 18'&&(c.includes('Hair fall / shedding')||c.includes('Thinning (wider parting or receding)')))up(1,'Hair loss under 18 should be checked by a doctor before using treatments like minoxidil.');
+ if((a.events||[]).some(x=>x!=='None of these')&&c.includes('Hair fall / shedding'))r.push('Shedding 2–3 months after a big event (childbirth, fever, crash diet) is common and usually settles within 6 months.');
+ return{lv,r}}
+
+let sample=null;(async()=>{try{sample=await claude.use('sample')}catch(e){}let img=false;if(sample){try{img=!!(await sample.limits()).images}catch(e){}}if(!img){forced=true;setMode(true);$('#aiNote').hidden=false;$('#aiNote').textContent='Photos can\'t be analysed in this view, so these questions replace them.'}})();
+
+function prompt(a,n){return`You are a careful trichology assistant inside a consumer hair and scalp app. You do not diagnose; you describe what you see and give safe, evidence-based home care, and say plainly when a doctor (dermatologist) is needed.
+User answers (JSON): ${JSON.stringify(a)}
+Photos attached: ${n}${n?` (in order: ${SLOTS.filter((_,i)=>P[i]).join(', ')})`:''}. ${n?'The user was NOT asked about hair type, strand thickness or length: judge these from the photos and state them in hair_type (say if a photo does not show enough to tell). Also note visible oiliness, flakes, redness, scalp visibility/density, breakage and any patches.':'The user chose not to share photos, so hair type, thickness and length come from their answers.'} If a photo is blurry, too dark, or not of hair/scalp, say so in photo_observations and rely on the answers.
+Rules: no brand names, only product types and ingredients. Be specific about how to use each product (amount, where, how long to leave on, frequency). Prefer ingredients with real evidence (e.g. ketoconazole, zinc pyrithione, selenium sulfide, salicylic acid, piroctone olamine, minoxidil, panthenol, glycerin, ceramides, dimethicone) and say when evidence is weak. Do not suggest prescription drugs as self-treatment; you may name them as things a doctor may discuss. Under 18 or pregnant/postpartum: be conservative. Keep each string under 40 words. Plain, friendly English.
+Return ONLY JSON with this shape:
+{"summary":"2-3 sentences","hair_type":"","scalp_type":"","photo_observations":["..."],"doctor":{"level":"none|consider|soon|urgent","reason":"","who":"e.g. dermatologist"},"routine":{"morning":["step: how"],"evening":["..."],"wash_day":["..."],"weekly":["..."]},"products":[{"type":"","why":"","how":"","often":""}],"look_for":[{"name":"","why":""}],"avoid":[{"name":"","why":""}],"lifestyle":["..."],"recheck":"when to expect results and when to retake photos"}
+Give 3-6 products, 5-8 look_for, 4-7 avoid.`}
+
+$('#go').onclick=async()=>{const pics=noPhoto?[]:P.filter(Boolean),e=$('#perr');
+ if(!noPhoto&&!pics.length){e.hidden=false;e.textContent='Add at least one photo, or choose “I\'d rather not share photos”.';return}
+ A=read();if(noPhoto&&!A.type){e.hidden=false;e.textContent='Please answer: Hair type';return}
+ e.hidden=true;try{localStorage.setItem('hsc-a',JSON.stringify(A))}catch(x){}show('rs');const t=triage(A);
+ $('#rs').innerHTML=`<div class="load"><div class="dot"></div><h2 style="font-size:22px">Looking at your answers${pics.length?' and photos':''}…</h2><p class="small">This usually takes under a minute.</p></div>`;
+ let res=null,ai=false,why='';
+ if(sample){try{const lim=await sample.limits().catch(()=>({}));const imgs=lim&&lim.images?pics.map(p=>p.blob):[];if(pics.length&&!imgs.length){forced=true;setMode(true);show('ph');$('#aiNote').hidden=false;$('#aiNote').textContent='Photos can\'t be analysed in this view, so please answer these instead.';return}if(pics.length&&!imgs.length)why='Photos could not be sent here, so this plan uses your answers only.';
+   const out=await sample.json(prompt(A,imgs.length),{images:imgs.length?imgs:undefined,modelTier:'complex'});if(out&&out.routine){res=out;ai=true}}catch(e){why=e&&e.code==='rate_limited'?'The analysis is busy right now; this plan uses your answers only. Try again in a few minutes.':e&&e.code==='not_granted'?'AI analysis was not allowed, so this plan uses your answers only.':'The AI analysis did not finish, so this plan uses your answers only.'}}
+ if(!res)res=fallback(A);
+ const ail=Math.max(0,LV.indexOf(res.doctor?.level));const lv=Math.max(t.lv,ail);
+ render(res,lv,t.r,ai,why,pics)};
+
+function fallback(a){const c=a.concerns||[],s=a.scalp,dry=['Curly','Coily / kinky'].includes(a.type)||c.includes('Dry, frizzy or rough lengths'),flak=c.includes('Dandruff / flakes')||s==='Oily but flaky',oily=s==='Oily'||c.includes('Oily roots'),fall=c.includes('Hair fall / shedding')||c.includes('Thinning (wider parting or receding)'),sens=(a.sens||[]).some(x=>x!=='None known');
+ const pr=[],lf=[],av=[],wash=[];
+ if(flak){pr.push({type:'Anti-dandruff shampoo',why:'Calms the yeast (Malassezia) that drives flaking and itch.',how:'Massage into the scalp, leave 3–5 minutes, rinse. Shampoo lengths normally.',often:'2–3 times a week for 4 weeks, then once a week'});lf.push({name:'Ketoconazole 1–2%, zinc pyrithione, selenium sulfide or piroctone olamine',why:'Best-studied antifungals for dandruff; rotate two if one stops working.'});av.push({name:'Heavy oils left on the scalp',why:'Scalp yeast feeds on oils, so oiling can make flakes and itch worse.'})}
+ if(oily&&!flak){pr.push({type:'Gentle balancing shampoo',why:'Removes excess sebum without stripping.',how:'Focus on the scalp, two short lathers if very oily.',often:'Every 1–2 days as needed'});lf.push({name:'Salicylic acid (0.5–2%)',why:'Loosens oil and dead skin around follicles.'})}
+ if(!oily&&!flak)pr.push({type:dry?'Sulfate-free, mild shampoo':'Mild everyday shampoo',why:'Cleans without stripping natural oils.',how:'Shampoo scalp only; let the suds rinse through the lengths.',often:dry?'1–2 times a week':'Every 2–3 days'});
+ pr.push({type:dry?'Rich conditioner + leave-in':'Light conditioner',why:'Smooths the cuticle to cut friction and breakage.',how:'Mid-lengths to ends only, 2–3 minutes, rinse cool. Detangle with fingers or a wide comb while it is in.',often:'Every wash'});
+ lf.push({name:'Panthenol and glycerin',why:'Hold water in the strand for softness.'},{name:dry?'Shea butter, ceramides, behentrimonium':'Light silicones (dimethicone, amodimethicone)',why:dry?'Seal moisture in and reduce frizz.':'Protect from heat and tangles without weighing fine hair.'});
+ if((a.treat||[]).some(x=>/Blow|Colour|Keratin|Perm/.test(x))){pr.push({type:'Heat protectant spray',why:'Reduces damage from styling tools and colour.',how:'Mist evenly on damp hair before any heat; keep tools under 185°C.',often:'Every time you use heat'});lf.push({name:'Bond-building ingredients (e.g. maleic acid, citric acid)',why:'Help repair chemically treated hair.'})}
+ if(fall){lf.push({name:'Minoxidil (OTC, 2% or 5%)',why:'The only non-prescription treatment proven to slow pattern thinning; ask a doctor first if pregnant, under 18 or unsure.'},{name:'Caffeine or rosemary',why:'Weak evidence, low risk; fine to try alongside, not instead.'})}
+ if((a.habit||[]).includes('Hard water at home')){pr.push({type:'Clarifying or chelating shampoo',why:'Removes mineral build-up from hard water that makes hair dull and stiff.',how:'Use in place of your normal shampoo, follow with conditioner.',often:'Once every 1–2 weeks'})}
+ av.push({name:'Sodium lauryl sulfate (SLS) for dry or curly hair',why:'Strong detergent that strips oils and increases frizz.'},{name:'Drying alcohols (alcohol denat., isopropyl) in leave-ins',why:'Evaporate fast and dry out hair.'},{name:'Formaldehyde releasers (DMDM hydantoin, quaternium-15) and formaldehyde in smoothing treatments',why:'Irritants and allergens; formaldehyde fumes are harmful.'});
+ if(sens)av.push({name:'Fragrance / parfum and essential oils',why:'Common triggers of itch and allergic reactions.'},{name:'Methylisothiazolinone (MI)',why:'Frequent cause of contact allergy on scalp and neck.'});
+ if((a.sens||[]).includes('Reaction to hair dye before'))av.push({name:'PPD (p-phenylenediamine) in hair dye',why:'Main cause of dye allergy; reactions get worse with each use.'});
+ return{summary:'Plan built from your answers. '+(flak?'Flaking and itch are the first thing to settle. ':'')+(fall?'For shedding, give any change 3 months before judging it. ':'')+(dry?'Your lengths need moisture and less friction.':''),
+  hair_type:[a.type,a.thick].filter(Boolean).join(', '),scalp_type:s||'—',photo_observations:[],doctor:{level:'none',reason:'',who:'dermatologist'},
+  routine:{morning:['Detangle gently: wide-tooth comb from ends upward.',dry?'Refresh: mist water and a little leave-in on lengths only.':'Style loosely; avoid tight ponytails.'],evening:[fall?'Scalp massage: 4 minutes with fingertips, no nails.':'Brush or finger-comb out knots.',dry?'Protect: loose braid or satin pillowcase/bonnet.':'Sleep with hair loose or a soft tie.'],
+   wash_day:[flak?'Medicated shampoo: lather on scalp, leave 5 minutes, rinse.':'Shampoo the scalp only, lukewarm water.','Condition mid-lengths to ends, 2–3 minutes, rinse cool.','Pat dry with a cotton T-shirt or microfibre towel; do not rub.',(a.treat||[]).some(x=>/Blow/.test(x))?'Heat protectant, then low heat dryer.':'Air-dry when you can.'],
+   weekly:[dry?'Deep-conditioning mask, 10–20 minutes.':'Light hair mask on ends only.',(a.habit||[]).includes('Hard water at home')?'Clarifying wash every 1–2 weeks.':'Wash combs and brushes.']},
+  products:pr,look_for:lf,avoid:av,lifestyle:['Eat enough protein, iron and vitamin D; ask a doctor to test before taking iron supplements.','Sleep and stress affect shedding; it shows up 2–3 months later.','Give a new routine 6–8 weeks before deciding it does not work.'],recheck:'Take new photos in the same light and angle every 4 weeks to compare.'}}
+
+function list(a){return(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}
+function render(r,lv,localR,ai,why,pics){const L=LV[lv];
+ const head={none:'No need to see a doctor right now',consider:'Worth a check-up if it does not improve',soon:'Book a dermatologist appointment',urgent:'See a doctor within the next day or two'}[L];
+ const reasons=[...localR];if(r.doctor?.reason&&LV.indexOf(r.doctor.level)>0)reasons.unshift(r.doctor.reason);
+ if(lv===0&&!reasons.length)reasons.push('Nothing in your answers'+(ai&&pics.length?' or photos':'')+' suggests a medical problem. If things get worse or don\'t improve in 8 weeks, see a dermatologist.');
+ const R=r.routine||{};const rows=[['Every morning',R.morning],['Every evening',R.evening],['Wash day',R.wash_day],['Once a week',R.weekly]].filter(x=>x[1]&&x[1].length);
+ $('#rs').innerHTML=`
+ <div class="doc lv-${L}"><span class="tag">${L==='none'?'Home care is enough':L==='consider'?'Keep an eye on it':'Doctor recommended'}</span><h2>${head}</h2>${reasons.length?`<ul>${list(reasons)}</ul>`:''}${lv>0?`<p style="margin:10px 0 0">Who to see: <b>${esc(r.doctor?.who||'a dermatologist')}</b>. The routine below is still safe to follow while you wait.</p>`:''}</div>
+ ${why?`<p class="small">${esc(why)}</p>`:''}
+ <h2 class="ttl">Your hair plan</h2><p>${esc(r.summary)}</p>
+ <div class="prof"><div><b>Hair</b>${esc(r.hair_type||'—')}</div><div><b>Scalp</b>${esc(r.scalp_type||'—')}</div><div><b>Based on</b>${ai?(pics.length?'Answers + '+pics.length+' photo'+(pics.length>1?'s':''):'Answers (AI)'):'Answers only'}</div></div>
+ ${(r.photo_observations||[]).length?`<div class="sec"><h2>What the photos show</h2><ul class="obs">${list(r.photo_observations)}</ul></div>`:''}
+ <div class="sec"><h2>Daily routine</h2><ul class="tl">${rows.map(([t,s])=>`<li><h3>${t}</h3><ol>${list(s)}</ol></li>`).join('')}</ul></div>
+ <div class="sec"><h2>Products to use and how</h2><div class="cards">${(r.products||[]).map(p=>`<div class="card"><h3>${esc(p.type)}</h3><p>${esc(p.why)}</p><p><b>How:</b> ${esc(p.how)}</p><p class="small"><b>How often:</b> ${esc(p.often)}</p></div>`).join('')}</div></div>
+ <div class="sec"><h2>Ingredients on the label</h2><div class="ing"><div class="yes"><h3>Look for</h3><dl>${(r.look_for||[]).map(x=>`<dt>${esc(x.name)}</dt><dd>${esc(x.why)}</dd>`).join('')}</dl></div><div class="no"><h3>Avoid</h3><dl>${(r.avoid||[]).map(x=>`<dt>${esc(x.name)}</dt><dd>${esc(x.why)}</dd>`).join('')}</dl></div></div></div>
+ ${(r.lifestyle||[]).length?`<div class="sec"><h2>Beyond products</h2><ul class="obs">${list(r.lifestyle)}</ul></div>`:''}
+ ${r.recheck?`<div class="sec"><h2>Checking progress</h2><p>${esc(r.recheck)}</p></div>`:''}
+ <p class="disc">This is general guidance, not a medical diagnosis. Patch-test any new product on the inner arm for 48 hours. If something feels wrong, trust that and see a doctor.</p>
+ <div class="nav"><button class="btn ghost" type="button" id="redo">Start over</button><button class="btn" type="button" id="cp">Copy my routine</button></div><p id="cpm" class="small" aria-live="polite"></p>`;
+ $('#redo').onclick=()=>{P.fill(null);drawShots();show('qs')};
+ $('#cp').onclick=async()=>{const txt=['MY HAIR PLAN',head,'',...rows.flatMap(([t,s])=>[t.toUpperCase(),...s.map((x,i)=>`${i+1}. ${x}`),'']),'PRODUCTS',...(r.products||[]).map(p=>`- ${p.type}: ${p.how} (${p.often})`),'','LOOK FOR: '+(r.look_for||[]).map(x=>x.name).join('; '),'AVOID: '+(r.avoid||[]).map(x=>x.name).join('; ')].join('\n');try{await navigator.clipboard.writeText(txt);$('#cpm').textContent='Copied.'}catch(e){$('#cpm').textContent='Copy was blocked by the browser.'}};
+}
+}
+</script>
+</body>
+</html>
