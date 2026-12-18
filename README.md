@@ -21,6 +21,16 @@ Warning signs are checked by rules in the app as well as by the AI, and the app 
 
 If the AI is not available, the app builds the plan from the answers using its own rules, and the doctor check works the same way.
 
+## Ingredient checker
+
+Take a photo of the ingredient list on any hair product, or paste the list. Each ingredient is listed in label order with what it does and a colour:
+
+- 🟢 **Green:** good for you
+- 🔴 **Red:** best avoided for you
+- 🟡 **Yellow:** fine to ignore (water, thickeners, safe preservatives)
+
+A short verdict on the product and a count of each colour sit above the list, and the list can be filtered by colour. If the person has done the hair check, the colours follow their answers. For example, sulfates are red for dry or curly hair, oils are red when they have dandruff, and fragrance is red for sensitive skin. Without AI, pasted lists are checked against a built-in list of about 40 common ingredients.
+
 ## Running it
 
 It is a single self-contained file. Open `index.html` in any browser.

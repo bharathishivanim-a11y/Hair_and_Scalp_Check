@@ -12,9 +12,9 @@
    PICTURE: a soft arch window with flowing hair, a dropper and a sprig, in the user's palette
    COLOUR and TYPE: sand beige #E7DCCF, warm tan #C8A482, coastal blue #C9DCE6, deep navy #1F2A36, blush pink #D7B7C2; Cormorant Garamond + Jost
    LAYOUT: welcome hero, how it works, what you'll take home, a gentle promise, care notes, FAQ, invitation; then the app */
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#18212b);--card:light-dark(#fff,#212c38);--ink:light-dark(#1f2a36,#efe7dd);--mut:light-dark(#5f6874,#b3b9c1);--line:light-dark(#e7dccf,#33404e);--sand:light-dark(#efe7dd,#26303b);--pink:light-dark(#f4e9ed,#3a2d35);--pink2:light-dark(#d7b7c2,#7d5b68);--rose:light-dark(#1f2a36,#e7dccf);--onRose:light-dark(#fbf8f4,#1f2a36);--green:light-dark(#e6eff4,#22313d);--green2:light-dark(#c9dce6,#3f5868);--leaf:light-dark(#8c6a49,#c8a482);--tan:#c8a482;--warn:light-dark(#8c5a14,#f0b061);--warnSoft:light-dark(#f6ecdc,#3a2f1f);--bad:light-dark(#a3404f,#f29aa8);--badSoft:light-dark(#f6e3e6,#3e2128)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#18212b);--card:light-dark(#fff,#212c38);--ink:light-dark(#1f2a36,#efe7dd);--mut:light-dark(#5f6874,#b3b9c1);--line:light-dark(#e7dccf,#33404e);--sand:light-dark(#efe7dd,#26303b);--pink:light-dark(#f4e9ed,#3a2d35);--pink2:light-dark(#d7b7c2,#7d5b68);--rose:light-dark(#1f2a36,#e7dccf);--onRose:light-dark(#fbf8f4,#1f2a36);--green:light-dark(#e6eff4,#22313d);--green2:light-dark(#c9dce6,#3f5868);--leaf:light-dark(#8c6a49,#c8a482);--tan:#c8a482;--warn:light-dark(#8c5a14,#f0b061);--warnSoft:light-dark(#f6ecdc,#3a2f1f);--bad:light-dark(#a3404f,#f29aa8);--badSoft:light-dark(#f6e3e6,#3e2128);--gI:light-dark(#2e7d4f,#7fd39f);--gS:light-dark(#e4f2e8,#1b3326);--rI:light-dark(#b23a3a,#ff8f8f);--rS:light-dark(#fbe5e3,#3d1f1f);--yI:light-dark(#8a6800,#f2cf5b);--yS:light-dark(#fcf2d2,#3a3217)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
 h3{font-family:Jost,system-ui,sans-serif;font-weight:500;line-height:1.25;margin:0}
@@ -48,12 +48,12 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <div id="home">
 <header class="hero">
-  <div class="wrap nav0"><a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d7b7c2"/><path d="M14 31c4-6-3-11 2-19M20 31c3-6-3-11 3-20M26 31c3-6-2-10 2-17" stroke="#1f2a36" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M27 10c4 0 6 3 6 6-4 0-6-2-6-6z" fill="#c8a482"/></svg>Hair &amp; Scalp Check</a><nav class="links"><a href="#how">How it works</a><a href="#get">What you'll receive</a><a href="#faq">Questions</a><button class="btn" type="button" data-start>Begin</button></nav></div>
+  <div class="wrap nav0"><a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d7b7c2"/><path d="M14 31c4-6-3-11 2-19M20 31c3-6-3-11 3-20M26 31c3-6-2-10 2-17" stroke="#1f2a36" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M27 10c4 0 6 3 6 6-4 0-6-2-6-6z" fill="#c8a482"/></svg>Hair &amp; Scalp Check</a><nav class="links"><a href="#how">How it works</a><a href="#get">What you'll receive</a><a href="#scan-sec">Ingredient checker</a><a href="#faq">Questions</a><button class="btn" type="button" data-start>Begin</button></nav></div>
   <div class="wrap split">
     <div>
-      <h1>Every head of hair deserves <em>a little kindness.</em></h1>
+      <h1>Good hair days start <em>at the root.</em></h1>
       <p>Wherever your hair journey has brought you, you're welcome here. Tell us a little about your hair and scalp, share a photo if you'd like, and we'll gently put together a care routine made just for you, with honest guidance on what to use, what to skip, and when it's worth seeing a doctor.</p>
-      <button class="btn big" type="button" data-start>Begin my hair check</button>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn big" type="button" data-start>Begin my hair check</button><button class="btn big ghost" type="button" data-scan>Check a product label</button></div>
       <div class="pills"><span>Takes about five minutes</span><span>Photos are optional</span><span>No sign-up needed</span></div>
     </div>
     <div class="art">
@@ -160,6 +160,20 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--mut)}
     <div><b>Honest, not pushy</b>We guide you by ingredients and product types, never by brands or paid placements.</div>
   </div>
 </div></section>
+
+<style>
+.scanad{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--sand);border-radius:36px;padding:clamp(28px,5vw,64px)}
+.scanad h2{font-size:clamp(34px,4.6vw,52px)}.scanad p{font-size:18px;margin:14px 0 24px;max-width:48ch}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.legend li{display:flex;align-items:center;gap:14px;background:var(--s);border-radius:20px;padding:16px 18px}
+.legend i{width:22px;height:22px;border-radius:50%;background:var(--c);flex:none}
+.legend b{display:block;font-weight:600;color:var(--c)}
+@media(max-width:760px){.scanad{grid-template-columns:1fr}}
+</style>
+<section class="band" id="scan-sec" style="padding-top:0"><div class="wrap"><div class="scanad">
+  <div><h2>Curious about what's in your bottle?</h2><p>Snap the ingredient list on any hair product and we'll gently explain what each ingredient does, and whether it's right for you.</p><button class="btn big" type="button" data-scan>Check a product label</button></div>
+  <ul class="legend"><li class="g"><i></i><span><b>Green</b>Good for your hair</span></li><li class="r"><i></i><span><b>Red</b>Best avoided for you</span></li><li class="y"><i></i><span><b>Yellow</b>Fine to ignore</span></li></ul>
+</div></div></section>
 
 <section class="band" id="faq" style="padding-top:0"><div class="wrap" style="max-width:820px">
   <h2 style="margin-bottom:16px">Questions you might have</h2>
@@ -281,6 +295,48 @@ label.drop.has{border:0;box-shadow:0 12px 30px -16px var(--rose)}
 @media(max-width:600px){.prof,.cards,.ing{grid-template-columns:1fr}.tl>li{grid-template-columns:1fr;gap:6px}}
 </style>
 <section id="rs" class="step" aria-live="polite"></section>
+
+<style>
+.scin{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr);gap:16px;align-items:stretch;margin-bottom:18px}
+label.drop.wide{aspect-ratio:auto;min-height:230px}
+.or{align-self:center;color:var(--mut);font-style:italic}
+.scin label[for]{display:block;font-weight:600;margin-bottom:2px}
+.scin textarea{min-height:190px}
+.ptq{margin:0 0 6px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.sum div{border-radius:22px;padding:16px 18px;background:var(--s);color:var(--ink)}
+.sum b{display:block;font-family:"Cormorant Garamond",serif;font-size:44px;line-height:1;color:var(--c)}
+.g{--c:var(--gI);--s:var(--gS)}.r{--c:var(--rI);--s:var(--rS)}.y{--c:var(--yI);--s:var(--yS)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filt button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.filt button[aria-pressed=true]{background:var(--rose);color:var(--onRose);border-color:var(--rose)}
+.ilist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ilist li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 12px;padding:14px 18px 14px 14px;border-radius:18px;background:var(--s);border-left:6px solid var(--c)}
+.ilist .num{grid-row:span 3;font-size:13px;color:var(--mut);padding-top:3px;text-align:right}
+.ilist .n{font-weight:600;font-size:17px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ilist .pill{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--card);color:var(--c);white-space:nowrap}
+.ilist .why{font-size:14px;color:var(--mut)}
+.verdict{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px}
+.verdict h3{font-size:20px;margin-bottom:4px}
+@media(max-width:700px){.scin{grid-template-columns:1fr}.or{text-align:center}.sum{gap:6px}.sum div{padding:12px}.sum b{font-size:34px}}
+</style>
+<section id="sc" class="step">
+  <div class="sh"><h2 style="font-size:36px">Ingredient checker</h2></div>
+  <div id="scIn">
+    <p class="lead">Take a photo of the ingredient list on the back of any hair product. We'll explain what each ingredient does and how it suits you.</p>
+    <p id="scFor" class="small" style="margin:-8px 0 18px"></p>
+    <div class="scin">
+      <label class="drop wide" id="scDrop"></label>
+      <div class="or" id="scOr">or</div>
+      <div><label for="scTxt">Paste the ingredient list</label><p class="small" style="margin:0" id="scNo">Copy it from the product's website, or type it in with commas between ingredients.</p><textarea id="scTxt" rows="6" maxlength="4000"></textarea></div>
+    </div>
+    <fieldset class="q" style="margin-inline:0"><legend style="padding:0"><h3>What kind of product is it?</h3></legend><p class="small">Optional, but it helps.</p><div class="chips">
+      <label class="chip"><input type="radio" name="ptype" value="Shampoo"><span>Shampoo</span></label><label class="chip"><input type="radio" name="ptype" value="Conditioner"><span>Conditioner</span></label><label class="chip"><input type="radio" name="ptype" value="Hair mask"><span>Hair mask</span></label><label class="chip"><input type="radio" name="ptype" value="Leave-in or serum"><span>Leave-in or serum</span></label><label class="chip"><input type="radio" name="ptype" value="Hair oil"><span>Hair oil</span></label><label class="chip"><input type="radio" name="ptype" value="Styling product"><span>Styling product</span></label><label class="chip"><input type="radio" name="ptype" value="Scalp treatment"><span>Scalp treatment</span></label>
+    </div></fieldset>
+    <div class="nav bar"><button class="btn ghost" type="button" id="scBack">Back</button><button class="btn" type="button" id="scGo">Check ingredients</button><p id="scErr" class="err" hidden></p></div>
+  </div>
+  <div id="scOut" aria-live="polite" hidden></div>
+</section>
 </main>
 </div>
 
@@ -318,10 +374,10 @@ function setMode(n){noPhoto=n;$('#withPh').hidden=n;$('#noPh').hidden=!n;$('#tog
 $('#tog').onclick=()=>setMode(!noPhoto);
 $('#qbox').addEventListener('change',e=>{const n=e.target.name;if(!n)return;if(e.target.checked&&/^None/.test(e.target.value))document.querySelectorAll(`input[name="${n}"]`).forEach(x=>{if(x!==e.target)x.checked=false});else if(e.target.checked)document.querySelectorAll(`input[name="${n}"]`).forEach(x=>{if(/^None/.test(x.value))x.checked=false})});
 function read(){const r={};for(const q of Q){if(q.photo&&!noPhoto)continue;if(q.text){r.note=$('#q-note').value.trim();continue}const v=[...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(x=>x.value);r[q.id]=q.one?(v[0]||''):v}return r}
-function show(id){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.id===id));['qs','ph','rs'].forEach((s,i)=>$('#r'+(i+1)).classList.toggle('on',s===id));window.scrollTo({top:0,behavior:'smooth'})}
+function show(id){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.id===id));['qs','ph','rs'].forEach((s,i)=>$('#r'+(i+1)).classList.toggle('on',s===id));$('.rail').hidden=id==='sc';window.scrollTo({top:0,behavior:'smooth'})}
 $('#qs').addEventListener('submit',e=>{e.preventDefault();A=read();const miss=['scalp','dur'].filter(k=>!A[k]);if(miss.length){$('#qerr').hidden=false;$('#qerr').textContent='Please answer: '+miss.map(k=>Q.find(q=>q.id===k).t).join(', ');return}$('#qerr').hidden=true;try{localStorage.setItem('hsc-a',JSON.stringify(A))}catch(e){}show('ph')});
 $('#back1').onclick=()=>show('qs');
-document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{$('#home').hidden=true;$('#app').hidden=false;show(document.querySelector('.step.on')?.id||'qs');window.scrollTo(0,0)});
+document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{$('#home').hidden=true;$('#app').hidden=false;{const c=document.querySelector('.step.on')?.id;show(c&&c!=='sc'?c:'qs')};window.scrollTo(0,0)});
 $('#home1').onclick=()=>{$('#app').hidden=true;$('#home').hidden=false;window.scrollTo(0,0)};
 
 const SLOTS=['Scalp at the crown','Hairline / parting','Lengths and ends'];const P=[null,null,null];
@@ -329,7 +385,7 @@ function drawShots(){$('#shots').innerHTML=SLOTS.map((s,i)=>`<label class="drop$
 drawShots();
 $('#shots').addEventListener('change',async e=>{const i=+e.target.dataset.i,f=e.target.files[0];if(!f)return;try{P[i]=await shrink(f)}catch(err){P[i]=null}drawShots()});
 $('#shots').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){e.preventDefault();P[+x.dataset.x]=null;drawShots()}});
-function shrink(f){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?ok({blob:b,url:URL.createObjectURL(b)}):no(),'image/jpeg',.85)};img.onerror=no;img.src=URL.createObjectURL(f)})}
+function shrink(f,m=1280){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?ok({blob:b,url:URL.createObjectURL(b)}):no(),'image/jpeg',.85)};img.onerror=no;img.src=URL.createObjectURL(f)})}
 
 const LV=['none','consider','soon','urgent'];
 function triage(a){const f=a.flags||[],r=[];let lv=0;const up=(n,t)=>{lv=Math.max(lv,n);r.push(t)};
@@ -348,7 +404,93 @@ function triage(a){const f=a.flags||[],r=[];let lv=0;const up=(n,t)=>{lv=Math.ma
  if((a.events||[]).some(x=>x!=='None of these')&&c.includes('Hair fall / shedding'))r.push('Shedding 2–3 months after a big event (childbirth, fever, crash diet) is common and usually settles within 6 months.');
  return{lv,r}}
 
-let sample=null;(async()=>{try{sample=await claude.use('sample')}catch(e){}let img=false;if(sample){try{img=!!(await sample.limits()).images}catch(e){}}if(!img){forced=true;setMode(true);$('#aiNote').hidden=false;$('#aiNote').textContent='Photos can\'t be analysed in this view, so these questions replace them.'}})();
+let scImg=false,SP=null;
+let sample=null;(async()=>{try{sample=await claude.use('sample')}catch(e){}let img=false;if(sample){try{img=!!(await sample.limits()).images}catch(e){}}scImg=img;scUI();if(!img){forced=true;setMode(true);$('#aiNote').hidden=false;$('#aiNote').textContent='Photos can\'t be analysed in this view, so these questions replace them.'}})();
+
+const D=[
+ [/\b(aqua|water|eau)\b/,'The base that everything else is mixed into.','neutral','Just water; nothing to worry about.'],
+ [/(sodium|ammonium) lauryl sulfate|\bsls\b/,'Strong cleanser that makes lots of lather.','neutral','Fine for oily scalps in short contact.',{dry:'Strips natural oils; can leave dry or curly hair rough and frizzy.',sens:'Can irritate a sensitive scalp.'}],
+ [/(sodium|ammonium) laureth sulfate|\bsles\b/,'Cleanser that lathers, a little milder than SLS.','neutral','Usually fine, especially for oily hair.',{dry:'Can still be drying for dry or curly hair.'}],
+ [/cocamidopropyl betaine/,'Gentle cleanser that boosts lather.','neutral','Mild and common; fine for most people.'],
+ [/glucoside|cocoyl isethionate|cocoyl glutamate|sarcosinate|sulfosuccinate/,'Very mild cleanser.','good','Cleans without stripping the scalp.'],
+ [/ketoconazole/,'Antifungal that treats dandruff.','good','One of the best-proven dandruff ingredients.'],
+ [/zinc pyrithione/,'Anti-dandruff ingredient that calms scalp yeast.','good','Well-proven for flakes and itch.'],
+ [/selenium sulfide/,'Anti-dandruff ingredient.','good','Effective for stubborn flakes; rinse well.'],
+ [/piroctone olamine|climbazole/,'Gentle anti-dandruff ingredient.','good','Helps control flakes and itch.'],
+ [/salicylic acid/,'Loosens flakes, oil and dead skin.','good','Helps keep the scalp clear.'],
+ [/minoxidil/,'Medicine that slows pattern hair thinning.','good','Proven for thinning; ask a doctor if pregnant or under 18.'],
+ [/panthenol|pro-?vitamin b5/,'Moisturiser that softens and adds shine.','good','Helps hair hold on to water.'],
+ [/glycerin|glycerol/,'Draws water into the hair.','good','Adds softness and moisture.'],
+ [/aloe/,'Soothing plant extract.','good','Calms and hydrates the scalp.'],
+ [/niacinamide/,'Supports a healthy scalp barrier.','good','Soothing and well tolerated.'],
+ [/ceramide/,'Strengthens and seals the hair surface.','good','Helps damaged hair feel smoother.'],
+ [/hydrolyzed|hydrolysed|keratin|amino acid/,'Protein that patches weak spots in the hair.','good','Strengthens damaged or coloured hair.'],
+ [/caffeine/,'May support hair follicles.','good','Low risk; evidence is still limited.'],
+ [/biotin/,'Vitamin often added to hair products.','neutral','Little proven effect when applied to hair.'],
+ [/amodimethicone|dimethicone|siloxane|cyclomethicone|methicone/,'Silicone that smooths, detangles and protects from heat.','good','Reduces frizz and breakage.',{oily:'Can build up on oily or fine hair; clarify now and then.'}],
+ [/behentrimonium|cetrimonium|stearamidopropyl dimethylamine|polyquaternium|guar hydroxypropyltrimonium/,'Conditioning agent that softens and detangles.','good','Makes hair easier to comb with less breakage.'],
+ [/(cetyl|cetearyl|stearyl|behenyl|myristyl) alcohol/,'Fatty alcohol that softens (not drying).','good','Adds slip and softness.'],
+ [/alcohol denat|isopropyl alcohol|\bethanol\b|sd alcohol|^alcohol$/,'Drying alcohol that makes products dry fast.','neutral','Usually fine in small amounts.',{dry:'Dries out hair that is already dry or curly.'}],
+ [/argan|jojoba|cocos nucifera|coconut|olive|olea europaea|almond|prunus amygdalus|castor|ricinus|avocado|persea|sunflower|helianthus|camellia|marula|moringa|grapeseed|vitis/,'Plant oil that softens and adds shine.','good','Nourishes the lengths.',{flake:'Oils on the scalp can feed the yeast linked to dandruff.'}],
+ [/shea|butyrospermum|cocoa butter|mango butter/,'Rich butter that seals in moisture.','good','Great for dry ends.',{oily:'Can feel heavy on oily or fine hair.'}],
+ [/mineral oil|paraffinum|petrolatum|paraffin/,'Seals moisture in; can feel heavy.','neutral','Safe, but adds no nourishment.',{oily:'Heavy and can build up on oily hair.'}],
+ [/fragrance|parfum|perfume|aroma/,'Gives the product its scent.','neutral','Fine unless your skin reacts to fragrance.',{sens:'Common cause of itching and allergy.'}],
+ [/limonene|linalool|citronellol|geraniol|coumarin|hexyl cinnamal|benzyl salicylate|eugenol|citral|benzyl benzoate|farnesol/,'Natural part of the fragrance.','neutral','Only a concern for sensitive skin.',{sens:'Known fragrance allergen; best avoided for you.'}],
+ [/methylchloroisothiazolinone|methylisothiazolinone/,'Preservative.','bad','A frequent cause of skin allergy on the scalp and neck.'],
+ [/dmdm hydantoin|quaternium-15|imidazolidinyl urea|diazolidinyl urea|formaldehyde|bronopol/,'Preservative that slowly releases formaldehyde.','bad','Irritant and allergen; better avoided.'],
+ [/phenylenediamine|\bppd\b/,'Permanent hair dye ingredient.','bad','A strong allergen; always patch-test.'],
+ [/phenoxyethanol|sodium benzoate|potassium sorbate|ethylhexylglycerin|benzyl alcohol|caprylyl glycol|paraben|dehydroacetic|hexanediol/,'Preservative that keeps the product safe to use.','neutral','Safe at the amounts used in hair care.'],
+ [/citric acid|lactic acid|sodium hydroxide|triethanolamine|edta|sodium citrate|phytate/,'Balances pH or softens water.','neutral','A helper ingredient; nothing to worry about.'],
+ [/sodium chloride/,'Salt that thickens the product.','neutral','Harmless in shampoo.'],
+ [/xanthan|carbomer|cellulose|acrylates|guar gum/,'Thickener that gives the product its texture.','neutral','A texture helper.'],
+ [/\bpeg-|\bppg-|polysorbate/,'Helps oil and water mix.','neutral','A helper ingredient.'],
+ [/\bci \d|colorant|\bcolou?r\b/,'Colour to tint the product.','neutral','Cosmetic only.'],
+ [/rosemary|rosmarinus/,'Plant extract that may support the scalp.','good','Low risk; evidence is limited.'],
+ [/tea tree|melaleuca/,'Plant oil with mild anti-dandruff action.','good','Helps with flakes.',{sens:'Can irritate sensitive skin.'}],
+ [/menthol|peppermint|mentha/,'Gives a cooling, tingly feel.','neutral','Refreshing for most people.',{sens:'Can sting a sensitive scalp.'}]
+];
+const RT={good:['g','Good for you'],bad:['r','Best avoided'],neutral:['y','Fine to ignore']};
+function prof(){const a=A||{},c=a.concerns||[];return{dry:['Curly','Coily / kinky'].includes(a.type)||c.includes('Dry, frizzy or rough lengths')||a.scalp==='Dry / tight',flake:c.includes('Dandruff / flakes')||a.scalp==='Oily but flaky',oily:a.scalp==='Oily'||c.includes('Oily roots'),sens:(a.sens||[]).some(x=>x!=='None known'),has:!!a.scalp}}
+function scUI(){const p=prof();$('#scFor').textContent=p.has?'Colours are matched to your hair check answers.':'Tip: do the hair check first and the colours will be matched to your own hair. Until then they follow general guidance.';$('#scDrop').hidden=!scImg;$('#scOr').hidden=!scImg}
+function scDraw(){const d=$('#scDrop');d.classList.toggle('has',!!SP);d.innerHTML=(SP?`<img src="${SP.url}" alt="Photo of the ingredient list"><button type="button" class="x" id="scX" aria-label="Remove photo">×</button>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Photo of the ingredient list</b><span class="small">Tap to take or upload. Get close so the small print is sharp.</span>`)+`<input type="file" accept="image/*" capture="environment" id="scFile">`}
+scDraw();
+$('#scDrop').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{SP=await shrink(f,2000)}catch(x){SP=null}scDraw()});
+$('#scDrop').addEventListener('click',e=>{if(e.target.closest('#scX')){e.preventDefault();SP=null;scDraw()}});
+function openScan(){$('#home').hidden=true;$('#app').hidden=false;scUI();scReset(false);show('sc')}
+function scReset(clear){$('#scIn').hidden=false;$('#scOut').hidden=true;if(clear){SP=null;scDraw();$('#scTxt').value=''}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-scan]');if(b){e.preventDefault();openScan()}});
+$('#scBack').onclick=()=>{$('#app').hidden=true;$('#home').hidden=false;window.scrollTo(0,0)};
+function scPrompt(photo,txt,pt){const p=prof();return`You are a friendly cosmetic chemist helping someone understand the ingredient (INCI) list of a hair product.
+${photo?'Read the ingredient list in the attached photo exactly as printed, in order. Do not invent ingredients that are not visible. If part is cut off or blurry, include only what you can read and say so in "note". If the photo shows no ingredient list, return readable:false.':'The ingredient list, as typed by the user: '+JSON.stringify(txt)}
+Product type: ${pt||'not given'}.
+About this person's hair (may be empty): ${JSON.stringify(p.has?{answers:A}:{})}
+For every ingredient, in label order, give: "name" (as printed, tidy capitalisation), "does" (what it does in the product, plain words, at most 14 words), "rating", and "why" (why that rating for this person, at most 18 words).
+rating is "good" when it helps this person's hair or scalp or is a well-proven beneficial ingredient; "bad" when it is likely to irritate, dry out, cause build-up or work against their concerns, or is a known strong allergen; "neutral" for water, fillers, pH adjusters, thickeners, solvents and preservatives at safe levels that can be ignored. Be fair and not alarmist: most preservatives are neutral. Rate fragrance and fragrance allergens "bad" only if they are sensitive, otherwise "neutral".
+Return ONLY JSON: {"readable":true,"product":"what kind of product this looks like","verdict":"1-2 sentences: overall, is this a good match for them and why","note":"anything unreadable or a caveat, else empty","ingredients":[{"name":"","does":"","rating":"good|bad|neutral","why":""}]}`}
+function scLocal(txt,pt){const p=prof();const toks=txt.replace(/^\s*(ingredients?|inci)\s*[:\-]/i,'').split(/,(?!\d)|;|\n|•|·/).map(t=>t.replace(/\.$/,'').trim()).filter(t=>t&&t.length<90);
+ const ing=toks.map(name=>{const l=name.toLowerCase();const d=D.find(x=>x[0].test(l));if(!d)return{name,does:'Not in the offline list.',rating:'neutral',why:'Open the checker inside Claude for a full explanation.'};let r=d[2],why=d[3];const c=d[4]||{};for(const k of ['sens','flake','dry','oily'])if(c[k]&&p[k]){r='bad';why=c[k];break}return{name,does:d[1],rating:r,why}});
+ const nb=ing.filter(x=>x.rating==='bad').length,ng=ing.filter(x=>x.rating==='good').length;
+ return{readable:true,product:pt||'Hair product',verdict:nb?`${nb} ingredient${nb>1?'s':''} here may not suit ${p.has?'your hair':'everyone'}; look at the red ones below.`:ng?'Nothing here looks like a problem, and it has some helpful ingredients.':'Nothing here looks like a problem.',note:'Checked with the offline ingredient list, so some ingredients have no details.',ingredients:ing}}
+$('#scGo').onclick=async()=>{const txt=$('#scTxt').value.trim(),err=$('#scErr'),photo=!!(SP&&scImg&&sample);
+ if(!photo&&!txt){err.hidden=false;err.textContent=scImg?'Add a photo of the ingredient list, or paste it in.':'Paste the ingredient list to check it.';return}
+ err.hidden=true;const pt=document.querySelector('input[name="ptype"]:checked')?.value||'',o=$('#scOut');
+ $('#scIn').hidden=true;o.hidden=false;o.innerHTML=`<div class="load"><div class="dot"></div><h2 style="font-size:28px">Reading the label…</h2><p class="small">This usually takes under a minute.</p></div>`;window.scrollTo({top:0,behavior:'smooth'});
+ let r=null,ai=false,why='';
+ if(sample){try{const out=await sample.json(scPrompt(photo,txt,pt),{images:photo?[SP.blob]:undefined,modelTier:'complex'});if(out&&(Array.isArray(out.ingredients)||out.readable===false)){r=out;ai=true}}catch(e){why=e&&e.code==='rate_limited'?'The checker is busy right now.':e&&e.code==='not_granted'?'AI analysis was not allowed.':'The AI check did not finish.'}}
+ if(!r&&txt){r=scLocal(txt,pt)}
+ if(!r){o.innerHTML=`<div class="verdict"><h3>We couldn't check this one</h3><p>${esc(why)} Try again in a moment, or paste the ingredient list as text instead.</p></div><div class="nav"><button class="btn" type="button" id="scAgain">Try again</button></div>`;$('#scAgain').onclick=()=>scReset(false);return}
+ const ing=(r.ingredients||[]).map(x=>({...x,rating:RT[x.rating]?x.rating:'neutral'}));
+ if(r.readable===false||!ing.length){o.innerHTML=`<div class="verdict"><h3>We couldn't read an ingredient list</h3><p>${esc(r.note||'The photo may be blurry, too far away or not show the ingredients.')} Try a closer, sharper photo in good light, or paste the list instead.</p></div><div class="nav"><button class="btn" type="button" id="scAgain">Try again</button></div>`;$('#scAgain').onclick=()=>scReset(false);return}
+ const n=k=>ing.filter(x=>x.rating===k).length;
+ o.innerHTML=`<div class="verdict"><p class="small" style="margin:0 0 4px">${esc(r.product||pt||'Hair product')} · ${ing.length} ingredients${ai?'':' · offline check'}</p><h3>${esc(r.verdict||'')}</h3>${r.note?`<p class="small" style="margin:6px 0 0">${esc(r.note)}</p>`:''}${why?`<p class="small" style="margin:6px 0 0">${esc(why)} This check used the offline ingredient list.</p>`:''}</div>
+ <div class="sum"><div class="g"><b>${n('good')}</b>Good for you</div><div class="r"><b>${n('bad')}</b>Best avoided</div><div class="y"><b>${n('neutral')}</b>Fine to ignore</div></div>
+ <div class="filt" role="group" aria-label="Show ingredients"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="good" aria-pressed="false">Green</button><button type="button" data-f="bad" aria-pressed="false">Red</button><button type="button" data-f="neutral" aria-pressed="false">Yellow</button></div>
+ <ol class="ilist">${ing.map((x,i)=>`<li class="${RT[x.rating][0]}" data-r="${x.rating}"><span class="num">${i+1}</span><div class="n">${esc(x.name)}<span class="pill">${RT[x.rating][1]}</span></div><div>${esc(x.does)}</div><div class="why">${esc(x.why)}</div></li>`).join('')}</ol>
+ <p class="small" style="margin-top:14px">Ingredients are listed from most to least, so the first five make up most of the product.</p>
+ <p class="disc">This explains ingredients in general terms; it isn't medical advice. Patch-test new products on your inner arm for 48 hours.</p>
+ <div class="nav"><button class="btn ghost" type="button" id="scBack2">Back to home</button><button class="btn" type="button" id="scAgain">Check another product</button></div>`;
+ o.querySelector('.filt').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;o.querySelectorAll('.filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));o.querySelectorAll('.ilist li').forEach(li=>li.hidden=b.dataset.f!=='all'&&li.dataset.r!==b.dataset.f)};
+ $('#scAgain').onclick=()=>{scReset(true);window.scrollTo({top:0,behavior:'smooth'})};$('#scBack2').onclick=()=>$('#scBack').click()};
 
 function prompt(a,n){return`You are a careful trichology assistant inside a consumer hair and scalp app. You do not diagnose; you describe what you see and give safe, evidence-based home care, and say plainly when a doctor (dermatologist) is needed.
 User answers (JSON): ${JSON.stringify(a)}
@@ -408,7 +550,7 @@ function render(r,lv,localR,ai,why,pics){const L=LV[lv];
  ${(r.lifestyle||[]).length?`<div class="sec"><h2>Beyond products</h2><ul class="obs">${list(r.lifestyle)}</ul></div>`:''}
  ${r.recheck?`<div class="sec"><h2>Checking progress</h2><p>${esc(r.recheck)}</p></div>`:''}
  <p class="disc">This is general guidance, not a medical diagnosis. Patch-test any new product on the inner arm for 48 hours. If something feels wrong, trust that and see a doctor.</p>
- <div class="nav"><button class="btn ghost" type="button" id="redo">Start over</button><button class="btn" type="button" id="cp">Copy my routine</button></div><p id="cpm" class="small" aria-live="polite"></p>`;
+ <div class="nav"><button class="btn ghost" type="button" id="redo">Start over</button><button class="btn ghost" type="button" data-scan>Check a product label</button><button class="btn" type="button" id="cp">Copy my routine</button></div><p id="cpm" class="small" aria-live="polite"></p>`;
  $('#redo').onclick=()=>{P.fill(null);drawShots();show('qs')};
  $('#cp').onclick=async()=>{const txt=['MY HAIR PLAN',head,'',...rows.flatMap(([t,s])=>[t.toUpperCase(),...s.map((x,i)=>`${i+1}. ${x}`),'']),'PRODUCTS',...(r.products||[]).map(p=>`- ${p.type}: ${p.how} (${p.often})`),'','LOOK FOR: '+(r.look_for||[]).map(x=>x.name).join('; '),'AVOID: '+(r.avoid||[]).map(x=>x.name).join('; ')].join('\n');try{await navigator.clipboard.writeText(txt);$('#cpm').textContent='Copied.'}catch(e){$('#cpm').textContent='Copy was blocked by the browser.'}};
 }
